@@ -77,7 +77,7 @@ export default function HomePage({ params }: { params: { lang: Locale } }) {
 
       {lang === 'vi' ? (
         <p className="my-4">
-          Tốt nghiệp cao đẳng, đi làm được hơn một năm, hiện đang học liên thông tại HCMUTE. Ở đây có mấy{' '}
+          Hơn một năm kinh nghiệm lập trình web, hiện là sinh viên HCMUTE. Ở đây có mấy{' '}
           <Link href={href('/projects')} className={linkClass}>dự án</Link> mình từng làm,{' '}
           <Link href={href('/blog')} className={linkClass}>blog</Link> nơi mình viết lại những thứ vừa học cho người
           mới, và vài <Link href={href('/games')} className={linkClass}>trò chơi nhỏ</Link> làm cho vui. Code thì nằm
@@ -89,8 +89,7 @@ export default function HomePage({ params }: { params: { lang: Locale } }) {
         </p>
       ) : (
         <p className="my-4">
-          College graduate, a little over a year into working as a developer, and now studying for my bachelor&apos;s
-          degree at HCMUTE. Here you&apos;ll find some <Link href={href('/projects')} className={linkClass}>projects</Link>{' '}
+          Over a year of experience in web development, and currently a student at HCMUTE. Here you&apos;ll find some <Link href={href('/projects')} className={linkClass}>projects</Link>{' '}
           I&apos;ve built, a <Link href={href('/blog')} className={linkClass}>blog</Link> (in Vietnamese) where I rewrite
           what I&apos;ve just learned for beginners, and a few <Link href={href('/games')} className={linkClass}>small games</Link>{' '}
           made for fun. The code is all on{' '}
