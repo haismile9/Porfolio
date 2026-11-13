@@ -1,13 +1,19 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import type { Locale } from '@/i18n/config'
+import Turnstile, { type TurnstileHandle } from '@/components/Turnstile'
+
+// Without a site key (e.g. a local checkout with no .env) the form works without the widget.
+const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
 
 interface FormData {
   name: string
   email: string
   message: string
+  // Honeypot: hidden from people, bots fill in every field they find.
+  website: string
 }
 
 const copy = {
@@ -70,6 +76,10 @@ const inputClass =
 export default function ContactPage({ params }: { params: { lang: Locale } }) {
   const t = copy[params.lang]
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
+  // When the form appeared; the server drops submissions that come back faster than a person could type.
+  const shownAt = useRef(Date.now())
+  const turnstile = useRef<TurnstileHandle>(null)
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null)
   const {
     register,
     handleSubmit,
@@ -83,7 +93,7 @@ export default function ContactPage({ params }: { params: { lang: Locale } }) {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, elapsedMs: Date.now() - shownAt.current, turnstileToken }),
       })
       setStatus(response.ok ? 'sent' : 'error')
       if (response.ok) reset()
@@ -91,6 +101,8 @@ export default function ContactPage({ params }: { params: { lang: Locale } }) {
       console.error('Error submitting form:', error)
       setStatus('error')
     }
+    // A Turnstile token is single-use, so a retry needs a fresh one.
+    turnstile.current?.reset()
   }
 
   return (
@@ -126,7 +138,12 @@ export default function ContactPage({ params }: { params: { lang: Locale } }) {
           <p className="font-bold">{t.sentTitle}</p>
           <p>
             {t.sentBody}{' '}
-            <button onClick={() => setStatus('idle')} className="text-classic-accent underline hover:no-underline">
+            <button
+              onClick={() => {
+                shownAt.current = Date.now()
+                setStatus('idle')
+              }}
+              className="text-classic-accent underline hover:no-underline">
               {t.sendAnother}
             </button>
           </p>
@@ -162,13 +179,24 @@ export default function ContactPage({ params }: { params: { lang: Locale } }) {
             {errors.message && <span className="text-sm text-red-700">{errors.message.message}</span>}
           </label>
 
+          <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+            <label>
+              Website
+              <input type="text" tabIndex={-1} autoComplete="off" {...register('website')} />
+            </label>
+          </div>
+
+          {turnstileSiteKey && (
+            <Turnstile ref={turnstile} siteKey={turnstileSiteKey} language={params.lang} onToken={setTurnstileToken} />
+          )}
+
           {status === 'error' && (
             <p className="text-red-700">{t.error}</p>
           )}
 
           <button
             type="submit"
-            disabled={status === 'sending'}
+            disabled={status === 'sending' || (!!turnstileSiteKey && !turnstileToken)}
             className="bg-classic-accent px-4 py-2 font-fira text-sm text-white hover:opacity-90 disabled:opacity-60"
           >
             {status === 'sending' ? t.sending : t.send}
