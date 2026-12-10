@@ -4,6 +4,7 @@ import { useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import type { Locale } from '@/i18n/config'
 import Turnstile, { type TurnstileHandle } from '@/components/Turnstile'
+import { AsciiPortrait } from '@/components/AsciiPortrait'
 
 // Without a site key (e.g. a local checkout with no .env) the form works without the widget.
 const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
@@ -113,7 +114,8 @@ export default function ContactPage({ params }: { params: { lang: Locale } }) {
         <p className="mt-3">{t.intro}</p>
       </header>
 
-      <dl className="space-y-1">
+      <div className="flex items-center justify-between gap-6">
+      <dl className="space-y-1 min-w-0">
         {contacts.map((contact) => (
           <div key={contact.label} className="sm:flex sm:gap-4">
             <dt className="font-bold sm:w-28 shrink-0">{contact.label === 'phone' ? t.phone : contact.label}</dt>
@@ -130,6 +132,8 @@ export default function ContactPage({ params }: { params: { lang: Locale } }) {
           </div>
         ))}
       </dl>
+      <AsciiPortrait className="hidden lg:block shrink-0" />
+      </div>
 
       <h2 className="text-2xl font-bold leading-snug mt-10 mb-3">{t.sendTitle}</h2>
 
