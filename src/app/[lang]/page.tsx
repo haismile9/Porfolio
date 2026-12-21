@@ -122,9 +122,9 @@ export default function HomePage({ params }: { params: { lang: Locale } }) {
       <ul className="space-y-3">
         {featuredProjects.map((project) => (
           <li key={project.title}>
-            <a href={project.link} target="_blank" rel="noopener noreferrer" className="font-bold text-classic-accent hover:underline">
+            <Link href={href(`/projects/${project.slug}`)} className="font-bold text-classic-accent hover:underline">
               {project.title}
-            </a>
+            </Link>
             <span className="text-ink-muted"> · {project.description[lang]}</span>
           </li>
         ))}

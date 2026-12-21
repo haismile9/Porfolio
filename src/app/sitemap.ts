@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next'
+import { projects } from '@/data/projects'
 import { getAllBlogs, getAllTags } from '@/lib/blogs'
 import { siteConfig } from '@/lib/site'
 import { languageAlternates, locales, localePath } from '@/i18n/config'
@@ -13,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/', changeFrequency: 'monthly', priority: 1 },
     { path: '/about', changeFrequency: 'monthly', priority: 0.8 },
     { path: '/projects', changeFrequency: 'monthly', priority: 0.8 },
+    ...projects.map((project) => ({ path: `/projects/${project.slug}`, changeFrequency: 'yearly' as const, priority: 0.6 })),
     { path: '/blog', changeFrequency: 'weekly', priority: 0.9, lastModified: latestPost ? new Date(latestPost) : undefined },
     { path: '/contact', changeFrequency: 'yearly', priority: 0.5 },
     { path: '/games', changeFrequency: 'yearly', priority: 0.3 },
