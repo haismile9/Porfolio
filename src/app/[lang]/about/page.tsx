@@ -17,7 +17,6 @@ const copy = {
     life: 'Ngoài code',
     resume: 'CV',
     photos: {
-      work: 'Một ngày đi làm ở Hoang Phuc Thanh',
       football: 'Cuối tuần thì ra sân',
     },
   },
@@ -30,7 +29,6 @@ const copy = {
     life: 'Outside of code',
     resume: 'Resume',
     photos: {
-      work: 'A workday at Hoang Phuc Thanh',
       football: 'Weekends are for football',
     },
   },
@@ -38,7 +36,6 @@ const copy = {
 
 // Drop the photos into public/images/about/ with these names; a missing file simply isn't rendered.
 const photoSrc = {
-  work: '/images/about/work.jpg',
   football: '/images/about/football.jpg',
 }
 
@@ -87,34 +84,28 @@ export default function AboutPage({ params }: { params: { lang: Locale } }) {
 
           <h2 className={h2Class}>{t.work}</h2>
           <p className="my-4">
-            Hiện tại mình làm full-stack ở Hoang Phuc Thanh, chủ yếu cho H-MMS, nền tảng quản lý bảo trì thiết bị y tế
-            do mình tự thiết kế và phát triển. Mỗi bệnh viện, phòng khám có dữ liệu và quy trình riêng; kỹ sư nhận việc,
-            sửa chữa, ghi báo cáo, còn khách hàng duyệt và theo dõi tiến độ. Hệ thống đã triển khai và đang được các kỹ
-            sư sửa chữa thiết bị dùng hằng ngày, phục vụ các bệnh viện và phòng khám trên toàn quốc.
+            Mình là full-stack developer, chủ yếu làm với NestJS, React, Next.js và PostgreSQL.
           </p>
           <p className="my-4">
-            H-MMS chạy trên NestJS, PostgreSQL và React, cập nhật realtime qua WebSocket, deploy tự động bằng GitHub
-            Actions. Theo một sản phẩm từ bản thiết kế tới lúc có người dùng thật dạy mình nhiều hơn bất kỳ khoá học
-            nào.
+            Mình thích nhất những dự án về tracking: theo dõi vị trí, trạng thái và tiến độ theo thời gian thực. Ví dụ
+            như{' '}
+            <Link href={href('/projects/xego')} className={linkClass}>
+              Xego
+            </Link>
+            , nơi vị trí tài xế được cập nhật liên tục qua WebSocket.
           </p>
           <p className="my-4">
-            Mình vào công ty từ tháng 6/2025 ở vị trí front-end, ba tháng sau chuyển sang full-stack.
-          </p>
-          <Photo src={photoSrc.work} caption={t.photos.work} />
-          <p className="my-4">
-            Ngoài giờ làm mình hay làm thêm vài{' '}
+            Mình hay làm{' '}
             <Link href={href('/projects')} className={linkClass}>
               dự án cá nhân
             </Link>{' '}
-            để thử những thứ công việc chưa đụng tới, trang này cũng là một trong số đó.
+            để thử những thứ mới, trang này cũng là một trong số đó.
           </p>
 
           <h2 className={h2Class}>{t.study}</h2>
           <p className="my-4">
-            Mình học Công nghệ thông tin ở Cao đẳng Văn Lang Sài Gòn, và có một giải Ba ở Altair Engineering Challenge
-            2025. Đi làm được một thời gian thì mình thấy kiến thức nền của mình còn mỏng, nên giờ vừa làm vừa học liên
-            thông lên Đại học Công nghệ Kỹ thuật TP.HCM (HCMUTE). Không phải để lấy cái bằng cho đẹp, mà để đứng vững
-            hơn trên con đường này.
+            Mình hiện là sinh viên Đại học Công nghệ Kỹ thuật TP.HCM (HCMUTE), và có một giải Ba ở Altair Engineering
+            Challenge 2025.
           </p>
 
           <h2 className={h2Class}>{t.blog}</h2>
@@ -157,34 +148,28 @@ export default function AboutPage({ params }: { params: { lang: Locale } }) {
 
           <h2 className={h2Class}>{t.work}</h2>
           <p className="my-4">
-            I currently work as a full-stack developer at Hoang Phuc Thanh, mostly on H-MMS, a medical equipment
-            maintenance platform I designed and built. Each hospital or clinic has its own data and workflows; engineers
-            take jobs, do the repairs and write the reports, while customers approve them and follow the progress. It is
-            deployed and used every day by repair engineers serving hospitals and clinics across Vietnam.
+            I&apos;m a full-stack developer, mostly working with NestJS, React, Next.js and PostgreSQL.
           </p>
           <p className="my-4">
-            H-MMS runs on NestJS, PostgreSQL and React, with real-time updates over WebSocket and automatic deploys
-            through GitHub Actions. Following one product from a design to real users has taught me more than any
-            course.
+            What I enjoy most is tracking projects: following location, status and progress in real time. One example
+            is{' '}
+            <Link href={href('/projects/xego')} className={linkClass}>
+              Xego
+            </Link>
+            , where driver locations are updated live over WebSocket.
           </p>
           <p className="my-4">
-            I joined the company in June 2025 as a front-end developer and moved to full-stack three months later.
-          </p>
-          <Photo src={photoSrc.work} caption={t.photos.work} />
-          <p className="my-4">
-            Outside of work I build a few{' '}
+            I often build{' '}
             <Link href={href('/projects')} className={linkClass}>
               side projects
             </Link>{' '}
-            to try things my job doesn&apos;t touch yet, and this site is one of them.
+            to try new things, and this site is one of them.
           </p>
 
           <h2 className={h2Class}>{t.study}</h2>
           <p className="my-4">
-            I studied Information Technology at Van Lang Sai Gon College, and picked up a 3rd prize at the Altair
-            Engineering Challenge 2025. After some time on the job I saw how thin my fundamentals were, so now I work
-            and study at the same time, continuing to a bachelor&apos;s degree at HCMUTE. Not for a nicer diploma, but
-            to stand on firmer ground on this path.
+            I&apos;m currently a student at HCMC University of Technology and Engineering (HCMUTE), and I picked up a
+            3rd prize at the Altair Engineering Challenge 2025.
           </p>
 
           <h2 className={h2Class}>{t.blog}</h2>
