@@ -114,7 +114,7 @@ export default function ContactPage({ params }: { params: { lang: Locale } }) {
         <p className="mt-3">{t.intro}</p>
       </header>
 
-      <div className="flex items-center justify-between gap-6">
+      <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
       <dl className="space-y-1 min-w-0">
         {contacts.map((contact) => (
           <div key={contact.label} className="sm:flex sm:gap-4">
@@ -132,7 +132,7 @@ export default function ContactPage({ params }: { params: { lang: Locale } }) {
           </div>
         ))}
       </dl>
-      <AsciiPortrait className="hidden lg:block shrink-0" />
+      <AsciiPortrait className="mx-auto shrink-0 lg:mx-0" />
       </div>
 
       <h2 className="text-2xl font-bold leading-snug mt-10 mb-3">{t.sendTitle}</h2>
