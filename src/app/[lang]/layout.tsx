@@ -6,6 +6,7 @@ import '@/styles/globals.css'
 
 import { ClassicShell } from '@/components/classic/ClassicShell'
 import { ClassicSidebar } from '@/components/classic/ClassicSidebar'
+import { noelInitScript } from '@/components/noel/noelInitScript'
 import { isLocale, languageAlternates, locales, type Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
 import { feedAlternates, siteConfig } from '@/lib/site'
@@ -64,8 +65,10 @@ export default function LangLayout({ children, params }: LangLayoutProps) {
   const lang = params.lang
 
   return (
-    <html lang={getDictionary(lang).htmlLang} className={sourceSerif.variable}>
+    // The init script may set data-noel on <html> before React hydrates
+    <html lang={getDictionary(lang).htmlLang} className={sourceSerif.variable} suppressHydrationWarning>
       <body className="bg-paper text-ink antialiased">
+        <script dangerouslySetInnerHTML={{ __html: noelInitScript }} />
         <ClassicShell lang={lang} sidebar={<ClassicSidebar lang={lang} />}>
           {children}
         </ClassicShell>

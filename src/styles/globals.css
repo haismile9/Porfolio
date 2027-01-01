@@ -26,6 +26,14 @@
     --input: 217.2 32.6% 17.5%;
     --ring: 212.7 26.8% 83.9%;
     --radius: 0.5rem;
+    /* Christmas palette */
+    --classic-accent: 23 96 58;
+    --sidebar-link: 134 205 164;
+  }
+  /* Regular palette, when the Christmas theme is off */
+  :root[data-noel='off'] {
+    --classic-accent: 79 72 184;
+    --sidebar-link: 165 160 255;
   }
 }
 
@@ -54,7 +62,88 @@
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #4F48B8;
+  background: rgb(var(--classic-accent));
+}
+
+/* Christmas theme (src/components/noel) */
+:root[data-noel='off'] .noel-only {
+  display: none;
+}
+
+.noel-object {
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.noel-object:hover {
+  filter: brightness(1.12);
+}
+
+.noel-light {
+  transition: opacity 0.3s;
+}
+
+.noel-lid,
+.noel-surprise {
+  transform-box: fill-box;
+  transform-origin: left bottom;
+  transition: transform 0.35s ease-out, opacity 0.2s;
+}
+
+.noel-lid.is-open {
+  transform: translate(-5px, -3px) rotate(-38deg);
+}
+
+.noel-surprise {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.noel-surprise.is-open {
+  opacity: 1;
+  transform: none;
+}
+
+.noel-twinkle {
+  animation: noel-twinkle 2s ease-in-out infinite;
+}
+
+.noel-hop {
+  animation: noel-hop 0.5s ease-out 2;
+}
+
+.noel-wave {
+  transform-box: fill-box;
+  transform-origin: left bottom;
+  animation: noel-wave 0.4s ease-in-out 6 alternate;
+}
+
+@keyframes noel-twinkle {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes noel-hop {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes noel-wave {
+  to {
+    transform: rotate(28deg);
+  }
+}
+
+/* Keep still for reduced motion, unless the visitor turned the theme on themselves */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-noel='on']) :is(.noel-twinkle, .noel-hop, .noel-wave) {
+    animation: none;
+  }
+  :root:not([data-noel='on']) :is(.noel-light, .noel-lid, .noel-surprise) {
+    transition: none;
+  }
 }
 
 /* Server-rendered blog article HTML (see src/lib/markdown.ts) */

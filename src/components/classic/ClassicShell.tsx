@@ -3,9 +3,13 @@
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { Snowflake } from 'lucide-react'
 import { ref, query, limitToLast, onValue } from 'firebase/database'
 import { db } from '@/lib/firebase'
 import { ChatBox } from '@/components/ChatBox'
+import { NoelScene } from '@/components/noel/NoelScene'
+import { NoelSnow } from '@/components/noel/NoelSnow'
+import { useNoel } from '@/components/noel/useNoel'
 import { localePath, locales, stripLocale, type Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
 
@@ -73,6 +77,7 @@ export function ClassicShell({
   lang: Locale
 }) {
   const pathname = usePathname()
+  const { isNoel, hasMotion, toggleNoel } = useNoel()
   const [isChatOpen, setIsChatOpen] = useState(false)
   const [latestMessageAt, setLatestMessageAt] = useState(0)
   const [lastSeenAt, setLastSeenAt] = useState(Number.MAX_SAFE_INTEGER)
@@ -115,15 +120,20 @@ export function ClassicShell({
 
   return (
     <div className={`classic-shell min-h-screen bg-paper text-ink font-serif ${sidebar ? 'xl:pl-[280px]' : ''}`}>
+      {/* Blue-grey flakes, visible on the paper background */}
+      {hasMotion && <NoelSnow color="rgba(120, 150, 190, 0.6)" className="inset-0 h-full w-full" />}
+
       {/* Dark widget sidebar pinned to the left edge on wide screens (Twenty Fourteen style) */}
       {sidebar && (
         <aside className="hidden xl:block fixed inset-y-0 left-0 w-[280px] overflow-y-auto bg-sidebar px-8 py-8">
-          {sidebar}
+          {hasMotion && <NoelSnow color="rgba(255, 255, 255, 0.55)" className="inset-y-0 left-0 h-full w-[280px]" />}
+          <div className="relative">{sidebar}</div>
         </aside>
       )}
 
       {/* Content column; on wide screens the track reserves ~240px on the right for the article TOC */}
       <div className="relative max-w-[720px] mx-auto px-4 sm:px-6 pt-6 pb-10 text-[17px] sm:text-[18px] leading-[1.7] xl:max-w-[960px] xl:pr-[264px]">
+        <NoelScene lang={lang} />
         <nav className="flex flex-wrap gap-x-4 gap-y-1 bg-classic-accent px-3 py-1.5 font-fira text-[13px] text-white">
           {navItems.map((item) => (
             <Link
@@ -135,8 +145,19 @@ export function ClassicShell({
             </Link>
           ))}
 
+          <button
+            type="button"
+            onClick={toggleNoel}
+            aria-pressed={isNoel}
+            aria-label={getDictionary(lang).noel.theme}
+            title={getDictionary(lang).noel.theme}
+            className={`ml-auto hover:opacity-100 ${isNoel ? '' : 'opacity-60'}`}
+          >
+            <Snowflake size={14} aria-hidden="true" />
+          </button>
+
           {/* Language switch: same page in the other language */}
-          <span className="ml-auto flex gap-1.5">
+          <span className="flex gap-1.5">
             {locales.map((locale, i) => (
               <span key={locale} className="flex gap-1.5">
                 {i > 0 && <span aria-hidden="true">·</span>}

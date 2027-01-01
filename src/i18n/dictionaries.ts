@@ -7,6 +7,13 @@ export const dictionaries = {
     ogLocale: 'vi_VN',
     languageName: 'Tiếng Việt',
     footer: { cv: 'CV (PDF)', rss: 'RSS' },
+    noel: {
+      theme: 'Giao diện Giáng sinh',
+      lamp: 'Bật/tắt đèn đường',
+      tree: 'Đổi màu đèn cây thông',
+      gift: 'Mở hộp quà',
+      snowman: 'Chào người tuyết',
+    },
     sidebar: {
       name: 'haismile',
       bio: 'Trên con đường trở thành một lập trình viên giỏi.',
@@ -52,6 +59,13 @@ export const dictionaries = {
     ogLocale: 'en_US',
     languageName: 'English',
     footer: { cv: 'CV (PDF)', rss: 'RSS' },
+    noel: {
+      theme: 'Christmas theme',
+      lamp: 'Switch the street lamp',
+      tree: 'Change the tree lights',
+      gift: 'Open the present',
+      snowman: 'Greet the snowman',
+    },
     sidebar: {
       name: 'haismile',
       bio: 'On the way to becoming a good developer.',

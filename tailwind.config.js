@@ -69,11 +69,11 @@ module.exports = {
         'paper-border': '#E2DFD8',
         'ink': '#1F2328',
         'ink-muted': '#5F646B',
-        'classic-accent': '#4F48B8',
+        'classic-accent': 'rgb(var(--classic-accent) / <alpha-value>)',
         // Dark left sidebar
         'sidebar': '#111111',
         'sidebar-text': '#A3A3A3',
-        'sidebar-link': '#A5A0FF',
+        'sidebar-link': 'rgb(var(--sidebar-link) / <alpha-value>)',
       },
       fontFamily: {
         'fira': ['Fira Code', 'monospace'],

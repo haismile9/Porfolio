@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { SantaHat } from '@/components/noel/SantaHat'
 import { getAllBlogs } from '@/lib/blogs'
 import { categories } from '@/lib/categories'
 import { localePath, type Locale } from '@/i18n/config'
@@ -39,7 +40,10 @@ export function ClassicSidebar({ lang }: { lang: Locale }) {
   return (
     <div className="space-y-8 text-[15px] leading-relaxed text-sidebar-text">
       <section>
-        <Image src="/images/Smile_logo.png" alt="Smile logo" width={56} height={56} className="mb-3 h-14 w-14 object-contain" />
+        <div className="relative mb-3 h-14 w-14">
+          <Image src="/images/Smile_logo.png" alt="Smile logo" width={56} height={56} className="h-14 w-14 object-contain" />
+          <SantaHat className="absolute -left-3 -top-[22px] w-12 -rotate-[24deg]" />
+        </div>
         <p className="font-bold text-white">{t.name}</p>
         <p>{t.bio}</p>
         <p className="mt-1">
